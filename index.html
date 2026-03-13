@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unnati CRM</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #1a1a2e;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      border-bottom: 1px solid #e8f0fe;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a56db;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #1a1a2e;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #1a56db;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 90px 20px 60px;
+    }
+
+    .badge {
+      background: #e8f0fe;
+      color: #1a56db;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 700px;
+      color: #1a1a2e;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #1a56db;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #666;
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .cta-btn {
+      background: #1a56db;
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      background: #1648c0;
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    /* FEATURES */
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 60px 40px;
+      background: #f8faff;
+      flex-wrap: wrap;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid #e8f0fe;
+      border-radius: 14px;
+      padding: 32px 28px;
+      max-width: 280px;
+      text-align: left;
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* SIGNUP FORM */
+    .signup-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px;
+    }
+
+    .signup-section h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .signup-section p {
+      color: #777;
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+
+    .signup-form {
+      background: white;
+      border: 1px solid #e8f0fe;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 4px 24px rgba(26, 86, 219, 0.07);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 7px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #dde5f7;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #1a1a2e;
+      outline: none;
+      transition: border 0.2s;
+      background: #fafcff;
+    }
+
+    .form-group input:focus {
+      border-color: #1a56db;
+      background: white;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: #1a56db;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #1648c0;
+    }
+
+    /* SUCCESS STATE */
+    .success-box {
+      display: none;
+      background: #e8f0fe;
+      border: 1px solid #c3d4f7;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .success-box h3 {
+      color: #1a56db;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .success-box p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .telegram-link {
+      display: inline-block;
+      background: #1a56db;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .telegram-link:hover {
+      background: #1648c0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 13px;
+      color: #aaa;
+      border-top: 1px solid #e8f0fe;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .features {
+        padding: 40px 20px;
+      }
+
+      .signup-form {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Unnati <span>CRM</span></div>
+    <a href="#signup">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Now in Early Access</div>
+    <h1>Get all your meeting<br/>context in <span>one spot.</span></h1>
+    <p>Unnati CRM turns your Telegram conversations and voice notes into a fully organised CRM — no manual data entry required.</p>
+    <a href="#signup" class="cta-btn">Start Free</a>
+    <p class="hero-note">No credit card required &nbsp;·&nbsp; Setup in 2 minutes</p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Works in Telegram</h3>
+      <p>Forward a WhatsApp chat or send a voice note after a call. Unnati handles the rest.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>AI-Powered Context</h3>
+      <p>Automatically extracts contacts, notes, and deal details from your conversations.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📁</div>
+      <h3>Everything Organised</h3>
+      <p>All your meetings, follow-ups, and client notes stored and searchable in one place.</p>
+    </div>
+  </section>
+
+  <!-- SIGNUP FORM -->
+  <section class="signup-section" id="signup">
+    <h2>Get early access</h2>
+    <p>Sign up free and we'll send you your personal Telegram bot link.</p>
+
+    <div class="signup-form">
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Parth Doshi" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="parth@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" placeholder="Rethink Systems" required />
+        </div>
+        <button type="submit" class="submit-btn">Create My Account →</button>
+      </form>
+
+      <div class="success-box" id="successBox">
+        <h3>You're in! 🎉</h3>
+        <p>Your account has been created. Click below to open your personal Unnati CRM bot on Telegram.</p>
+        <a href="#" class="telegram-link" id="telegramLink">Open in Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 Unnati CRM. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Hide form, show success (backend will replace this later)
+      this.style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+
+      // Placeholder link — will be replaced by real backend-generated link
+      document.getElementById('telegramLink').href = 'https://t.me/UnnatiCRMBot';
+    });
+  </script>
+
+</body>
+</html>
